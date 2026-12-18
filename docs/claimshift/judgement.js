@@ -1,7 +1,8 @@
 "use strict";
 ((root)=>{
 function build(file,variant,choices){
-  const state={day:0,spend:0,docs:{intro:file.intro,schedule:file.schedule},notes:[],moves:[]};
+  const state={day:0,spend:0,docs:{intro:file.intro,schedule:file.schedule},notes:[],moves:[],acquired:{intro:-1,schedule:-1}};
+  let repairRequested=false;
   for(const [i,key] of choices.entries()){
     const option=file.scenes[i].options.find(o=>o.key===key);
     if(!option)throw Error('Unknown decision');
@@ -10,14 +11,40 @@ function build(file,variant,choices){
     const updates={dry:'Drying is booked. Leah has a date for the separate value review.',visit:'The adjuster has tomorrow’s joint slot; no drying instruction is issued today.',support:'Temporary kitchen access is arranged pending the phased repair.',callback:'A named handler owns the mobility callback. No replacement is booked yet.',queue:'The repair slot is booked. The repairer is checking availability.',bridge:'Interim travel is authorised for two days, with a fixed review.',reconcile:'The adjuster is tracing the schedule entries. The customer update remains due on the original date.',reserve:'Line 7 is marked for review at referral. The instruction to continue supported work is unchanged.',extend:'Robin stays in hire to the repair date at the agreed rate. Alternative suitability remains unconfirmed.'};
     if(Object.hasOwn(updates,key)&&(i===0||i===2)){note=updates[key];}
     else if(i===4&&key==='witness'&&!state.docs.witness&&variant===0){note='The witness did not respond before the advice deadline. The file is unchanged.';}
+    else if(key==='repair'&&i===1&&file.id==='motor'){
+      repairRequested=true;note='The log is requested. The garage will return the completed record when the repair ends.';
+    }
     else if(Object.hasOwn(file.checks,key)){
-      if(state.docs[key])note='The request confirms the existing exhibit; no second independent record is added.';
-      else {state.docs[key]=file.checks[key][variant];note='New return filed: '+state.docs[key].title+'.';}
+      if(key==='repair'&&repairRequested)note='The garage confirms the existing request; the complete log will be filed at the end of repair.';
+      else if(state.docs[key])note='The request confirms the existing exhibit; no second independent record is added.';
+      else {state.docs[key]=file.checks[key][variant];state.acquired[key]=i;note='New return filed: '+state.docs[key].title+'.';}
     }else if(i===4&&key==='hold'){note='No external request made. The solicitor will advise on the file as inherited.';}
     else if(i===3){note='Scope sent to the law firm. The solicitor inherits only the records you obtained.';}
+    if(i===2&&file.id==='motor'){
+      if(repairRequested){state.docs.repair=file.checks.repair[variant];state.acquired.repair=i;note+=' The requested garage log is now on file.';}
+      state.docs.demand=file.demand;state.acquired.demand=i;
+    }
     state.notes.push(note);
   }
   return state;
+}
+
+// Mix high bits for each draw. Low-bit modulo on a linear generator
+// correlates the final swap with earlier swaps, especially for four options.
+function shuffled(options,seed,stage){
+  const list=options.slice();let x=(seed^Math.imul(stage+1,0x9e3779b9))>>>0;
+  const draw=()=>{
+    x=(x+0x9e3779b9)>>>0;
+    let z=Math.imul(x^(x>>>16),0x21f0aaad);
+    z=Math.imul(z^(z>>>15),0x735a2d97);
+    return (z^(z>>>15))>>>0;
+  };
+  for(let i=list.length-1;i>0;i--){
+    const count=i+1, limit=2**32-(2**32%count);
+    let value;do{value=draw();}while(value>=limit);
+    const j=value%count;[list[i],list[j]]=[list[j],list[i]];
+  }
+  return list;
 }
 
 function review(file,isFraud,variant,choices,pins,confidence){
@@ -33,7 +60,8 @@ function review(file,isFraud,variant,choices,pins,confidence){
     justified==='correct'?['reply',...['audit','supplier','condition'].filter(has)]:['reply','supplier','condition','audit'].filter(has)
   ):['repair','call'].filter(has);
   let relevant=supporting.filter(cites).length;
-  if(justified==='reserve'&&relevant===1&&cites('schedule'))relevant=2;
+  if(justified==='reserve'&&((relevant===1&&cites(isFraud?'schedule':'demand'))||
+    (!supporting.length&&((isFraud&&cites('intro')&&cites('schedule'))||(!isFraud&&cites('demand')&&cites('schedule'))))))relevant=2;
   const pinQuality=relevant>=2?2:relevant;
   const calibrated=justified==='reserve'?confidence==='provisional':confidence!=='firm'||(good&&pinQuality===2);
   const overclaim=!good&&position!=='reserve' || !calibrated;
@@ -58,13 +86,14 @@ function review(file,isFraud,variant,choices,pins,confidence){
   const reviewStep=isFraud?
     ({scope:has('supplier')?'The supplier return gave the scope review something concrete to test.':'The scope review lacked a direct supplier return.',authorship:has('reply')||has('audit')?'The authorship review could test an existing account or provenance record.':'The authorship review lacked an account or provenance record.',gap:'The review was scoped to the remaining uncertainty rather than reopening the whole claim.'})[choices[5]]:
     ({liability:has('footage')||has('witness')?'The liability review had an independent account to test.':'The liability review lacked independent collision evidence.',duration:has('repair')||has('call')?'The duration review had records to test.':'The duration review lacked both timing records.',exposure:'The commercial review separated the cost of holding the position from the merits.'})[choices[5]];
+  const inherited=k=>has(k)&&state.acquired[k]<4;
   const referral=isFraud?{
-    dishonesty:has('reply')?'The intent-led brief had an account to test.':'The intent-led brief put a question to counsel without a recorded customer account.',
-    valuation:has('supplier')||has('condition')?'The valuation-led brief let counsel test the particular item.':'The valuation-led brief lacked a direct supplier or inventory return.',
+    dishonesty:inherited('reply')?'The intent-led brief had an account to test.':'The intent-led brief put a question to counsel without a recorded customer account.',
+    valuation:inherited('supplier')||inherited('condition')?'The valuation-led brief let counsel test the particular item.':'The valuation-led brief lacked a direct supplier or inventory return.',
     process:'The process-led brief gave counsel room to identify gaps before advising on the merits.'
   }:{
-    recovery:has('footage')||has('witness')?'The recovery-led brief had independent evidence to work with.':'The recovery-led brief lacked independent collision evidence.',
-    quantum:has('repair')||has('call')?'The hire-led brief had at least one timing record.':'The hire-led brief lacked timing records.',
+    recovery:inherited('footage')||inherited('witness')?'The recovery-led brief had independent evidence to work with.':'The recovery-led brief lacked independent collision evidence.',
+    quantum:inherited('repair')||inherited('call')?'The hire-led brief had at least one timing record.':'The hire-led brief lacked timing records.',
     range:'The commercial brief could price uncertainty without settling liability.'
   };
   return {state,verdict,good,overclaim,justified,rationale,followup:closeFit?'Your closing step fits the file.':'Your closing step did not match the outstanding decision or customer update.',
@@ -72,5 +101,5 @@ function review(file,isFraud,variant,choices,pins,confidence){
     citations:pinQuality===2?'Both selected exhibits help support the file-based position.':pinQuality===1?'One selected exhibit helps. Pair it with a record that tests the other part of the inference.':'Neither selected exhibit establishes what matters for this position.',
     advice:tags[justified],reviewStep,referral:referral[choices[3]]};
 }
-root.CLAIM_REVIEW={build,review};
+root.CLAIM_REVIEW={build,review,shuffled};
 })(globalThis);

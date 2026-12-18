@@ -5,7 +5,7 @@ const S=(stage,text,prompt,options)=>({stage,text,prompt,options});
 const scenario=document.documentElement.dataset.scenario;
 const sharedClose=(person,choices)=>S('Close the loop','The insurer wants a decision note and an update for '+person+'. Only one team has time to review the file today.','What do you put on the diary?',choices);
 const fraudFile={
-  intro:D('Loss adjuster’s first note','The escape of water is confirmed. Drying is under way. Leah needs access to her kitchen. A receipt summary lists £2,800 for an additional run of cupboards; an image of the sink area appears twice.'),
+  intro:D('Loss adjuster’s first note','The escape of water is confirmed. Drying has been recommended but not yet authorised. Leah needs access to her kitchen. A receipt summary lists £2,800 for an additional run of cupboards; an image of the sink area appears twice.'),
   schedule:D('Loss schedule · line 7','£2,800 for the additional cupboard run. The schedule records it as fitted before the escape of water. The schedule was uploaded through the adjuster’s portal; the covering message does not identify who prepared the value line.'),
   checks:{
     supplier:[
@@ -19,9 +19,9 @@ const fraudFile={
       D('Portal upload log','The two copies share one upload identifier, consistent with a system retry. The original schedule was overwritten by a later version. The audit cannot establish who supplied line 7.')
     ],
     reply:[
-      D('Recorded clarification','Shown the exact schedule line and the supplier reference, Leah confirms the extra run was never fitted. She then confirms that she supplied that amount and asked for it to be included as damage to existing units. She has had a chance to review the note and confirms it accurately records her response.'),
+      D('Recorded clarification','Shown the exact schedule line and the reference in her submission, Leah confirms the extra run was never fitted. She then confirms that she supplied that amount and asked for it to be included as damage to existing units. She has had a chance to review the note and confirms it accurately records her response.'),
       D('Recorded clarification','Shown the exact line and quote, Leah identifies it as a future extension. Her original covering email, now recovered, says “for layout reference, not part of the claim”; she agrees that line 7 should be removed.'),
-      D('Recorded clarification','Shown the exact line and available supplier record, Leah says a subcontractor fitted it and she remembers a bank transfer. She can’t locate the reference today and asks for time to recover older statements. Her account is recorded without an agreed finding.')
+      D('Recorded clarification','Shown the exact line and the reference in her submission, Leah says a subcontractor fitted it and she remembers a bank transfer. She can’t locate the reference today and asks for time to recover older statements. Her account is recorded without an agreed finding.')
     ],
     condition:[
       D('Pre-loss inventory extract','A recent dated letting inventory shows the same walls and identifies existing sink units. The wall where line 7 was said to sit is clear. The photos were made independently of the claim.'),
@@ -36,7 +36,7 @@ const fraudFile={
       O('Send the adjuster for one combined visit','Inspect drying needs and the disputed area together; first appointment is tomorrow.',2,125,'visit'),
       O('Book temporary kitchen access first','Cover the immediate disruption while the adjuster scopes a phased repair.',1,155,'support')]),
     S('Choose the first check','There is time to get one specialist return before the insurer needs an update. The upload and the cupboard line may be related, but they need not be.','Which return do you commission first?',[
-      O('Get the supplier’s order history','Check what the reference means and whether the order appears on the supplier’s system.',2,145,'supplier'),
+      O('Get the supplier’s order history','Check whether the reference in the claim is a quote, an order or a paid invoice.',2,145,'supplier'),
       O('Get the portal log and revision history','Trace the duplicated attachment and who entered the value line.',1,55,'audit'),
       O('Get the pre-loss inventory','Check what was installed before the leak against a dated independent record.',2,115,'condition')]),
     S('Set the interim position','The adjuster can separate drying from reinstatement. The claim file also needs a clear record of whose account the insurer has actually heard.','What do you do before referral?',[
@@ -74,7 +74,8 @@ const fraudFile={
 };
 const motorFile={
   intro:D('First notification','Robin’s car is undriveable after a collision at a mini-roundabout. Both drivers disagree about who entered first. Robin needs a suitable car for home-care shifts.'),
-  schedule:D('Hire demand and insurer authority','The provider seeks £2,480. The insurer can authorise a reasoned proposal; responsibility for the collision and the reasonable hire period are separate. The ordinary vehicle repair is not part of this demand.'),
+  schedule:D('Insurer’s intake brief','Robin needs a suitable vehicle to make home-care visits while the car is off the road. Open separate notes for collision responsibility and replacement hire. No hire demand has been received at intake.'),
+  demand:D('Hire demand · £2,480','The provider seeks £2,480 for replacement hire. The ordinary vehicle repair is separate. The insurer needs to know what duration is supported before it makes a proposal.'),
   checks:{
     footage:[
       D('Retail park CCTV','The uninterrupted sequence supports Robin’s account: Robin is on the roundabout before the van enters. No obstruction hides either approach.'),
@@ -106,12 +107,12 @@ const motorFile={
     S('Preserve evidence','The retail park can preserve its footage now but cannot keep it unrequested until referral. An independent witness is leaving town tomorrow.','Which evidence request goes out first?',[
       O('Request the complete CCTV sequence','Preserve all relevant angles and timestamp information before the footage expires.',1,165,'footage'),
       O('Take the witness’s account','Capture the view and limitations while the witness is still reachable.',1,90,'witness'),
-      O('Get repair and replacement records','Establish costs and suitability before provider records move to the closed repair file.',1,105,'repair')]),
+      O('Get repair and replacement records','Arrange for the garage to supply its complete dated log once repair ends.',1,105,'repair')]),
     S('Manage mobility','The part won’t arrive until next week. The hire provider is already charging. The garage’s replacement entry does not say whether the car meets Robin’s shift needs.','What do you authorise now?',[
       O('Keep hire open through a fixed review','Protect the shifts; use a scheduled call to confirm options and record the dates.',2,330,'call'),
       O('Reserve a repairer replacement subject to suitability','Ask the repairer to confirm what is actually available before any switch.',1,145,'repair'),
       O('Continue existing hire to the repair date','Avoid another swap while locking a daily rate; document the assumption that nothing suitable is confirmed.',0,450,'extend')]),
-    S('Frame the referral','You are referring the £2,480 hire demand. The insurer has a limited litigation budget and the customer still expects a clear update.','What do you ask the solicitors to lead with?',[
+    S('Frame the referral','The hire has ended and a £2,480 demand has arrived. The insurer has a limited litigation budget and the customer still expects a clear update.','What do you ask the solicitors to lead with?',[
       O('Lead with collision recovery','Assess responsibility first and keep the hire recommendation separately costed.',1,125,'recovery'),
       O('Lead with the hire chronology','Separate days supported by need from days the records leave open.',1,105,'quantum'),
       O('Lead with a commercial range','Price exposure, evidence gaps and next steps without committing the insurer to an offer.',0,95,'range')]),
@@ -137,8 +138,35 @@ const motorFile={
   truth:[
     'The day-5 alternative was suitable, genuinely available and acknowledged. A narrower hire position is supportable. The full footage separately supports collision recovery.',
     'The courtesy vehicle was cancelled and a usable replacement was never communicated during repair. The longer hire period is defensible on duration; the footage separately makes recovery less promising.',
-    'The file could not establish whether a suitable alternative was available on day 5 or conveyed to Robin. Neither the photograph nor the provisional system entry settles the cutoff.'
+    'The file could not establish whether a suitable alternative was available on day 5 or conveyed to Robin. Neither the collision footage nor the provisional booking entry settles the cutoff.'
   ]
 };
+// Briefings contain only known facts and the decision in front of the player.
+const briefing={
+  fraud:{opening:'You’re handling an escape-of-water claim. The leak and immediate drying needs are accepted in this exercise. The £2,800 is one separate schedule item, not the value of the entire claim. Your first job is to keep the kitchen claim moving without deciding what that extra line means on incomplete evidence.',
+    handoff:'You now advise the insurer as its solicitor. Your advice is about the disputed £2,800 line; supported parts of the kitchen claim can be considered separately. You inherit the exhibits below, not the results of checks the insurer didn’t make. There is time for at most one fresh external enquiry.',
+    steps:[
+      ['Intake · insurer', 'The adjuster has confirmed water damage at Leah Morgan’s home. The drying contractor can start today, but needs an instruction. Leah needs a usable kitchen; she hasn’t been asked to explain the extra cupboard line.', 'Choose how to manage today’s disruption. You’re not deciding whether line 7 is genuine yet.'],
+      ['Initial enquiries · insurer', 'Line 7 says an extra run of cupboards was already fitted when the pipe burst. A sink photo appears twice in the bundle, but that tells you neither whether the extra cupboards existed nor who wrote the line.', 'You have time for one initial check. Decide whether to test the purchase, the upload history, or what was in the kitchen before the loss.'],
+      ['Customer contact · insurer', 'The part of the claim that’s supported can move separately from the £2,800 line. The adjuster could check their own schedule first, or you could ask Leah what she intended to submit.', 'Balance the value of hearing from Leah now against the time and cost of a separate review. The duplicated photo is not a finding.'],
+      ['Referral · insurer', 'The insurer wants a short legal opinion before deciding how to handle line 7. The solicitor will receive only the records already on file and will have a limited follow-up budget.', 'Choose the main question to send with the file: what was submitted and why, what the loss is worth, or whether the investigation is ready for a decision.'],
+      ['Legal enquiries · solicitor', 'The insurer wants initial advice soon. Review the handoff before spending your single enquiry. Repeating an enquiry already completed will confirm the same exhibit, not add independent evidence.', 'Pick the return most likely to distinguish knowing exaggeration, a schedule mistake and a genuine item that remains unverified. Or report the limits of what you have.'],
+      ['Supervision · solicitor', 'A supervising partner has time to challenge one part of your analysis. This is an internal review, not another opportunity to obtain a new record.', 'Pick the issue that most needs scrutiny: what was claimed, who supplied it and why, or what you still need to know.'],
+      ['Advice · solicitor', 'The insurer needs a defensible position on line 7, not a label for the whole claim. A document may show an amount was wrong without showing that Leah knew it was wrong.', 'Choose a recommendation, then cite two exhibits and say how certain you are. If you reserve your position, use the exhibits to show what is known and what still needs checking.'],
+      ['Next action · solicitor', 'Your advice is recorded, but Leah still needs an update and someone needs to own the next step. There is capacity for one action today.', 'Choose what should happen next based on what your records support. A provisional position needs a clear reason and a review date.']
+    ]},
+  motor:{opening:'You’re handling Robin’s motor claim. Their car is undriveable and they need transport for home-care shifts. Work through two separate questions: who was responsible for the collision, and how long it was reasonable to keep a hired vehicle. You’ll start at the insurer before taking over the same file as the solicitor.',
+    handoff:'You now advise the insurer as its solicitor. The £2,480 demand concerns replacement hire, not ordinary repair costs. Review the insurer’s instructions and inherited exhibits below. You can make one new follow-up; the CCTV retention window has already closed.',
+    steps:[
+      ['Intake · insurer', 'Robin’s car can go to the garage today. Their next home-care shift is tomorrow and nobody has confirmed a suitable replacement. The drivers disagree about who entered the roundabout first.', 'Decide which problem to act on first: getting clear on Robin’s needs, securing the repair slot, or providing short-term transport. You don’t have to decide fault today.'],
+      ['Early evidence · insurer', 'The shops’ CCTV could show which driver entered first, but it will be overwritten without a request. A cyclist is also available today. The garage can provide a separate log about repair and replacement vehicles.', 'Choose your first evidence request. Collision evidence helps assess recovery; a dated availability record helps assess the hire period.'],
+      ['During repair · insurer', 'A part is delayed and replacement hire is already running. A courtesy-car entry appears on the garage form, but the form alone doesn’t say whether a suitable car was ready or whether Robin knew about it.', 'Choose a mobility arrangement and weigh ongoing cost against the risk of leaving Robin without suitable transport.'],
+      ['Hire demand · insurer', 'The hire has ended and the provider is seeking £2,480. Finance wants a recommendation it can act on, and the customer still needs a clear update. The ordinary repair bill is separate.', 'Decide whether to instruct solicitors to lead with collision recovery, how long hire was reasonable, or the cost of resolving an uncertain claim.'],
+      ['Legal enquiries · solicitor', 'Your response is due soon. You can use any CCTV already captured, but can’t commission it now. A late witness request may go unanswered. A repeated request for the same record doesn’t add independent evidence.', 'Spend your one follow-up where it could change the response, or save the budget and explain the limits of the file.'],
+      ['Supervision · solicitor', 'The other side may challenge fault, hire duration, or both. Your supervising partner has time to test one point; this won’t add a new exhibit.', 'Choose what to stress-test: the drivers’ accounts, when hire could reasonably end, or what it might cost to resolve the uncertainty.'],
+      ['Advice · solicitor', 'The insurer needs a view on the hire period. A possible day-five replacement matters only if the file shows what was actually available, whether it was suitable and what was communicated. Collision footage does not answer those questions.', 'Choose a recommendation, cite two exhibits and say how certain you are. A gap in the file can justify keeping the disputed days open.'],
+      ['Next action · solicitor', 'The car has been repaired and the hire has ended. The insurer still needs to decide what to offer or verify and how to explain the position to Robin.', 'Choose one closing action. Keep the hire decision and the collision recovery work separate.']
+    ]}
+};
 const files=Object.freeze({fraud:fraudFile,motor:motorFile});
-if(Object.hasOwn(files,scenario))globalThis.DOSSIER=Object.freeze({id:scenario,...files[scenario]});
+if(Object.hasOwn(files,scenario))globalThis.DOSSIER=Object.freeze({id:scenario,...files[scenario],briefing:briefing[scenario]});

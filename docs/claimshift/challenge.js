@@ -11,7 +11,7 @@ const key='mc-showcase-claimshift-'+F.id+'-casework-v4';
 const n=(tag,value,cls)=>{const e=document.createElement(tag);if(value!=null)e.textContent=value;if(cls)e.className=cls;return e;};
 const money=x=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(x);
 const labels=['Intake','Check','Manage','Refer','Enquire','Review','Advise','Close'];
-const random=()=>Math.floor(Math.random()*2147483647);
+const random=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 const fresh=(last)=>({scenario:F.id,variant:last==null?random()%3:(last+1+random()%2)%3,seed:random(),choices:[],phase:'decision',pins:[],confidence:null});
 let game=fresh(), draft=null, draftPins=[], draftConfidence=null;
 const openDocs=new Set();
@@ -28,13 +28,36 @@ function read(){
     game=g;return true;
   }catch{return false;}
 }
-function shuffled(options,seed,stage){
-  const list=options.slice();let x=(seed^Math.imul(stage+1,0x9e3779b9))>>>0;
-  for(let i=list.length-1;i>0;i--){x=(Math.imul(x,1664525)+1013904223)>>>0;const j=x%(i+1);[list[i],list[j]]=[list[j],list[i]];}
-  return list;
-}
 function focus(id){const e=$(id);if(!e)return;e.tabIndex=-1;e.focus({preventScroll:true});e.scrollIntoView({block:'nearest'});}
 function list(id,rows){$(id).replaceChildren(...rows.map(v=>n('li',v)));}
+function exhibit(k,d,state,surface,initialOpen=false){
+  const e=n('details'), id=surface+'-'+k;
+  e.open=openDocs.has(id)||(!openDocs.has('closed-'+id)&&initialOpen);
+  e.addEventListener('toggle',()=>{
+    if(!e.isConnected)return;
+    if(e.open){openDocs.add(id);openDocs.delete('closed-'+id);}
+    else{openDocs.delete(id);openDocs.add('closed-'+id);}
+  });
+  e.dataset.exhibit=k;
+  const at=state.acquired[k], origin=at<0?'Opening file':(at<4?'Insurer':'Solicitor')+' · decision '+(at+1);
+  e.append(n('summary',d.title),n('span',origin,'doc-type'),n('p',d.body));return e;
+}
+function sceneFile(state,entries,i,p){
+  const box=$('scene-file');
+  const newKeys=Object.keys(state.acquired).filter(k=>state.acquired[k]===(p==='recorded'?i:i-1)&&state.acquired[k]>=0);
+  const recent=new Set(newKeys);
+  const guide=n('p',p==='recorded'?'File after this decision':i===0?'Start with these two records':'Read the evidence you have so far','file-guide');
+  const inline=n('div',null,'inline-records');
+  for(const [k,d] of entries.slice().reverse()) inline.append(exhibit(k,d,state,'inline',recent.has(k)||(i===0&&k==='intro')));
+  const wrapper=n('details',null,'inline-dossier');
+  wrapper.append(n('summary','Evidence on this decision · '+entries.length+' records'),guide,inline);
+  wrapper.open=p==='decision'||recent.size>0;
+  box.replaceChildren(wrapper);
+  if(p==='decision'&&i>0){
+    const prior=state.moves[i-1], title=i===4?'Insurer’s instruction': 'Last decision';
+    box.prepend(n('p',title+': '+prior.title+'. '+state.notes[i-1],'previous-move'));
+  }
+}
 function index(){return game.phase==='recorded'?game.choices.length-1:Math.min(game.choices.length,7);}
 function render(go){
   const i=index(),stage=F.scenes[i], state=Engine.build(F,game.variant,game.choices),p=game.phase;
@@ -53,32 +76,35 @@ function render(go){
     const e=n('div',null,'metric');e.append(n('strong',value),n('span',label));return e;
   }));
   $('file-count').textContent=entries.length+' records';
-  $('documents').replaceChildren(...entries.slice().reverse().map(([k,d])=>{
-    const e=n('details'); e.open=openDocs.has(k);
-    e.addEventListener('toggle',()=>{if(!e.isConnected)return;if(e.open)openDocs.add(k);else openDocs.delete(k);});
-    e.append(n('summary',d.title),n('p',d.body));return e;
-  }));
+  $('documents').replaceChildren(...entries.slice().reverse().map(([k,d])=>exhibit(k,d,state,'file')));
   $('scene').hidden=p!=='decision'&&p!=='recorded';
   $('handoff').hidden=p!=='handoff';$('outcome').hidden=p!=='outcome';
   if(p==='handoff'){
-    $('handoff-copy').textContent='You are now the solicitor. Your insurer decisions determined the scope and the records you inherited. You have time for one new external enquiry before reporting.';
-    list('handoff-list',['Instruction: '+state.moves[3].title+'.',...entries.slice(2).map(([,d])=>'On file: '+d.title+'.')]);
+    $('handoff-copy').textContent=F.briefing.handoff;
+    list('handoff-list',['Instruction: '+state.moves[3].title+'.',...entries.map(([,d])=>'On file: '+d.title+'.')]);
   }else if(p==='outcome'){outcome(state);}
   else{
-    $('scene-text').textContent=stage.text;
+    const [timing,context,task]=F.briefing.steps[i];
+    $('scene-time').textContent=timing;
+    $('scene-text').textContent=context;
+    $('scene-task').textContent=task;
+    sceneFile(state,entries,i,p);
     $('scene-prompt').textContent=stage.prompt;
     $('decision-error').textContent='';
     $('commit').hidden=p!=='decision';
     $('recommend').replaceChildren();
     $('feedback').hidden=p!=='recorded';
     const box=$('choices');box.replaceChildren();
-    shuffled(stage.options,game.seed,i).forEach((o,j)=>{
+    Engine.shuffled(stage.options,game.seed,i).forEach((o,j)=>{
       const b=n('button',null,'choice');
       b.type='button';b.dataset.choice=o.key;
       const chosen=(p==='recorded'?game.choices[i]:draft)===o.key;
       b.classList.toggle('selected',chosen);b.setAttribute('aria-pressed',String(chosen));b.disabled=p==='recorded';
       const letter=n('span',String.fromCharCode(65+j),'letter');letter.setAttribute('aria-hidden','true');
       b.append(letter,n('strong',o.title),n('span',o.detail,'detail'),n('span',o.days+' '+(o.days===1?'day':'days')+' · '+money(o.spend),'choice-cost'));
+      if(p==='decision'&&i===4&&Object.hasOwn(state.docs,o.key)){
+        b.append(n('span','Already on file · no new exhibit','choice-cost'));
+      }
       b.addEventListener('click',()=>{
         draft=o.key;$('decision-error').textContent='';
         for(const e of box.children){const yes=e===b;e.classList.toggle('selected',yes);e.setAttribute('aria-pressed',String(yes));}
@@ -125,7 +151,7 @@ function outcome(state){
     ['Your recommendation',state.moves[6].title],['Your two exhibits',game.pins.map(k=>state.docs[k].title).join(' and ')],
     ['Handling spend',money(state.spend)],['Decision days',state.day]
   ].flatMap(([k,v])=>[n('dt',k),n('dd',v)]));
-  list('lessons',[r.citations,r.confidence,r.referral,r.reviewStep,r.followup,'What this case file contained: '+F.truth[game.variant]]);
+  list('lessons',[r.citations,r.confidence,r.referral,r.reviewStep,r.followup,'Full scenario (including facts you may not have uncovered): '+F.truth[game.variant]]);
   $('replay-log').open=false;
   $('decision-log').replaceChildren(...state.moves.map((o,i)=>{const li=n('li');li.append(n('strong',F.scenes[i].stage+': '+o.title),n('p',state.notes[i]+' '+o.days+' '+(o.days===1?'day':'days')+' · '+money(o.spend)+'.'));return li;}));
 }
@@ -155,6 +181,7 @@ $('replay-all').addEventListener('click',()=>{
   if(game.phase!=='outcome')return;
   game=fresh(game.variant);resetDraft();openDocs.clear();save();render('step-title');
 });
+$('opening-brief').textContent=F.briefing.opening;
 if(read()){
   $('begin').textContent=game.phase==='outcome'?'Open your case debrief':'Resume the case';
   $('discard').hidden=false;

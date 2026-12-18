@@ -14,3 +14,11 @@
 @media(max-width:32rem){#pin-list{grid-template-columns:1fr}.case-switch{order:3;width:100%}}
 .challenge-brief{margin:.75rem 0;color:var(--soft);max-width:38rem}.challenge .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.choice-cost{grid-column:2;font-size:.875rem;color:var(--blue);margin-top:.3rem;font-variant-numeric:tabular-nums}.challenge #commit{margin-top:1rem}.decision-error:not(:empty){margin-top:.8rem;color:var(--danger)}.challenge-pin-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem;margin-top:.48rem}.challenge .pins .pin-option{margin-top:.35rem}.challenge #choices:has(button:disabled):not(:has(.selected)) button{border-style:solid}.classic-link{font-size:.875rem}.challenge #lessons{padding-inline-start:1.35rem}
 @media(max-width:32rem){.challenge-pin-list{grid-template-columns:1fr}}
+.scene-task{color:var(--text);margin:0 0 .9rem}.scene-text{margin-bottom:.65rem}
+.decision-file{margin:1rem 0 1.25rem}
+.previous-move{font-size:.9rem;color:var(--soft);margin-bottom:.55rem}
+.inline-dossier{padding:.65rem .85rem;background:var(--bg);border:1px solid var(--line);border-radius:.68rem}
+.inline-dossier>summary{color:var(--mint)}.file-guide{font-size:.88rem;color:var(--soft);margin:.36rem 0}
+.inline-records details{padding:.3rem 0;border-top:1px solid var(--line)}
+.inline-records details p{font-size:.92rem;color:var(--text);margin:.15rem 0 .35rem}
+.inline-records .doc-type{display:block;color:var(--soft);font-size:.82rem;margin-top:.12rem}

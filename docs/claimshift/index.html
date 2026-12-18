@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-scenario="motor"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="A playable motor claims simulation with an insurer-to-solicitor handoff."><title>Claimshift | One claim, two desks</title><link rel="stylesheet" href="game.css?v=4"><script src="dossier.js?v=4" defer></script><script src="judgement.js?v=4" defer></script><script src="challenge.js?v=4" defer></script></head>
+<html lang="en-GB" data-scenario="motor"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="A playable motor claims simulation with an insurer-to-solicitor handoff."><title>Claimshift | One claim, two desks</title><link rel="stylesheet" href="game.css?v=5"><script src="dossier.js?v=5" defer></script><script src="judgement.js?v=5" defer></script><script src="challenge.js?v=5" defer></script></head>
 <body class="challenge">
 <a class="skip" href="#play">Skip to play</a>
 <div class="frame">
@@ -7,7 +7,7 @@
 <main id="play" tabindex="-1">
 <section id="intro" class="opening">
 <div class="introcopy"><p class="eyebrow">A CLAIMS SIMULATION</p><h1>One claim.<br>Two desks.</h1><p class="lede">A collision takes Robin’s car off the road. You’re the insurer first. Then you’re the defendant-side solicitor deciding what to do with the file you inherit.</p>
-<div class="intro-actions"><button id="begin" class="solid" type="button" disabled>Start the claim</button><button id="discard" type="button" hidden>Start over</button></div>
+<p id="opening-brief" class="challenge-brief"></p><div class="intro-actions"><button id="begin" class="solid" type="button" disabled>Start the claim</button><button id="discard" type="button" hidden>Start over</button></div>
 <p id="scenario-error" class="decision-error" role="alert" hidden></p><p class="challenge-brief">You can only pursue some lines of enquiry. The file changes between playthroughs, and you won’t see the reasoning behind the decisions until the debrief.</p><p class="metadata">8 decisions · 3 possible case files · About 10 minutes · Fictional case in England</p></div>
 <aside class="case-cover"><p class="eyebrow">TRAINING FILE</p><h2>The stalled repair</h2><div class="case-art" aria-hidden="true"><svg viewBox="0 0 360 165" role="presentation"><path d="M14 34 H150 Q187 34 187 75 T229 119 H345 M14 80 H126 Q155 80 155 119 T196 151 H345" fill="none" stroke="#334959" stroke-width="2"/><path d="M14 57 H142 Q170 57 170 97 T210 135 H345" fill="none" stroke="#8acce3" stroke-width="3" stroke-dasharray="9 5"/><path d="M196 18v149M137 18v149" stroke="#334959" stroke-width="2" stroke-dasharray="8 5"/><circle cx="170" cy="97" r="11" fill="#f9c87c"/><path d="m164 97 4 4 7-8" fill="none" stroke="#241403" stroke-width="2" stroke-linecap="round"/><rect x="78" y="40" width="39" height="19" rx="4" fill="#b0edce" transform="rotate(7 97 50)"/><rect x="209" y="118" width="40" height="16" rx="4" fill="#86d2e9" transform="rotate(-11 228 126)"/></svg></div><dl><dt>Insured</dt><dd>Robin Shaw</dd><dt>Claim type</dt><dd>Vehicle damage and disputed replacement hire</dd><dt>Core question</dt><dd>Can the next person tell what happened from the file?</dd></dl></aside>
 </section>
@@ -18,7 +18,7 @@
 <div class="workspace-grid">
 <div>
 <section id="scene" class="panel" aria-labelledby="scene-prompt">
-<p id="scene-text" class="scene-text"></p><p class="file-jump"><a href="#case-file">Review the case file</a></p><h2 id="scene-prompt"></h2><div id="choices" class="choices"></div><div id="recommend"></div><p id="decision-error" class="decision-error" role="status"></p><button class="solid" id="commit" type="button">Record decision</button>
+<p id="scene-time" class="eyebrow"></p><p id="scene-text" class="scene-text"></p><p id="scene-task" class="scene-task"></p><div id="scene-file" class="decision-file"></div><h2 id="scene-prompt"></h2><div id="choices" class="choices"></div><div id="recommend"></div><p id="decision-error" class="decision-error" role="status"></p><button class="solid" id="commit" type="button">Record decision</button>
 <div id="feedback" class="feedback" hidden><p class="eyebrow">DECISION LOGGED</p><h3 id="feedback-title" tabindex="-1"></h3><p id="feedback-text"></p><ul id="effects" class="effects"></ul><details id="alternatives"><summary>Compare the other decisions</summary><ul id="alternative-list"></ul></details><button id="next" class="solid" type="button">Continue</button></div>
 </section>
 <section id="handoff" class="panel transition" hidden aria-labelledby="handoff-heading">
@@ -28,10 +28,10 @@
 <p class="eyebrow">CASE DEBRIEF</p><h2 id="ending-title"></h2><p id="ending-copy"></p><dl id="ending-summary"></dl>
 <h3>What held up under review</h3><ul id="lessons"></ul>
 <details id="replay-log"><summary>Review your eight decisions</summary><ol id="decision-log"></ol></details>
-<div class="end-actions"><button class="solid" type="button" id="replay-law">Replay as the law firm</button><button class="solid" type="button" id="replay-all">Try a different case file</button></div><p class="metadata">Law firm replay keeps your insurer file. A different case file can change the answer.</p>
+<div class="end-actions"><button class="solid" type="button" id="replay-law">Replay as the law firm</button><button class="solid" type="button" id="replay-all">Try a different case file</button></div><p class="metadata">Law firm replay keeps your insurer file. A different case file can change the answer and the order of the options.</p>
 </section>
 </div>
-<aside id="case-file" class="panel files" tabindex="-1"><div class="files-head"><div><p class="eyebrow">YOUR EVIDENCE</p><h2>Case file</h2></div><span class="pill" id="file-count"></span></div><p class="metadata">Open the notes before making a decision. Some records are only available if you capture them in time.</p><div id="documents"></div><p class="file-jump"><a id="back-decision" href="#step-title">Back to the current decision</a></p></aside>
+<aside id="case-file" class="panel files" tabindex="-1"><div class="files-head"><div><p class="eyebrow">YOUR EVIDENCE</p><h2>Case file</h2></div><span class="pill" id="file-count"></span></div><p class="metadata">Open any exhibit to read it in full. Only records obtained on this run appear here.</p><div id="documents"></div><p class="file-jump"><a id="back-decision" href="#step-title">Back to the current decision</a></p></aside>
 </div>
 </section>
 </main>
