@@ -76,3 +76,21 @@
 @media(max-width:25rem){.views button{flex:0 1 auto}}
 
 .demo-note{max-width:74rem;padding:.6rem 1rem;margin:1rem auto;border:1px solid currentColor;border-radius:.5rem;font-size:.95rem}
+
+.edition-tabs{margin:.6rem 0 .35rem;align-items:center}
+.edition-tabs:before{content:"Editions";font-size:.9rem;font-weight:700;margin-right:.15rem}
+.edition-summary,.share-help{color:var(--orbit-muted);font-size:.925rem;margin:.35rem 0 .85rem}
+.single-story{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:0 0 .85rem;font-weight:700}
+.signals:has(.single-signal){grid-template-columns:minmax(0,1fr)}
+.single-signal{max-width:63rem;scroll-margin-top:1rem}
+.share-controls{border-top:1px solid currentColor;padding-top:.65rem;margin-top:.25rem}
+.share-controls summary{cursor:pointer;font-weight:700}
+.share-controls label{display:block;margin-top:.4rem}
+.share-controls input,.share-controls textarea{width:100%;min-width:0}
+.share-controls .rowactions{margin:.45rem 0}
+.share-controls .share-status{min-height:1.35em;font-size:.875rem;margin:.25rem 0 0}
+.method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.method-grid article{display:grid;align-content:start;gap:.5rem}
+@media(max-width:42rem){.method-grid{grid-template-columns:1fr}.edition-tabs button{flex:0 0 auto}}
+.radar-page .edition-tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;padding:.2rem .15rem .45rem}
+.radar-page .edition-tabs button{flex:0 0 auto;white-space:nowrap}

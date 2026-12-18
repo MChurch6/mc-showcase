@@ -1,6 +1,7 @@
-"use strict";
-globalThis.RADAR_FEED = {
+{
+  "id": "2026-12-17",
   "checked": "17 December 2026",
+  "summary": "Baseline edition: 12 sourced opportunities across the London Market and UK insurance.",
   "signals": [
     {
       "id": "fca-delegated-claims-2026-12",
@@ -389,187 +390,191 @@ globalThis.RADAR_FEED = {
       ],
       "topic": "Claims & casualty"
     }
-  ]
-};
-globalThis.RADAR_PLANS = {
-  "fca-delegated-claims-2026-12": {
-    "title": "Five questions for a delegated property claim file",
-    "timing": "Proposed: week of 4 January",
-    "channel": "Client email",
-    "format": "One-page checklist and partner email",
-    "why": "Lead with the clearest fit: a dated FCA update, a practical checklist for claims teams.",
-    "steps": [
-      "Draft the checklist: decision owner, evidence, customer communication, escalation and management reporting. Run it on a fictional file.",
-      "Ask Property Risks & Coverage to review the checklist and nominate a sender. Start with a small opt-in pilot group rather than a broad mailout.",
-      "Offer a 20-minute walkthrough. Review qualified replies at two weeks; expand via LinkedIn only if it prompts useful conversations."
-    ],
-    "cta": "Ask for the checklist or a walkthrough with the property claims team.",
-    "gate": "Confirm the scope of the FCA update and label the checklist as MC practice prompts, not a regulator checklist.",
-    "measure": "Count checklist requests from relevant roles separately from booked meetings. Do not count passive downloads as enquiries."
+  ],
+  "plans": {
+    "fca-delegated-claims-2026-12": {
+      "title": "Five questions for a delegated property claim file",
+      "timing": "Proposed: week of 4 January",
+      "channel": "Client email",
+      "format": "One-page checklist and partner email",
+      "why": "Lead with the clearest fit: a dated FCA update, a practical checklist for claims teams.",
+      "steps": [
+        "Draft the checklist: decision owner, evidence, customer communication, escalation and management reporting. Run it on a fictional file.",
+        "Ask Property Risks & Coverage to review the checklist and nominate a sender. Start with a small opt-in pilot group rather than a broad mailout.",
+        "Offer a 20-minute walkthrough. Review qualified replies at two weeks; expand via LinkedIn only if it prompts useful conversations."
+      ],
+      "cta": "Ask for the checklist or a walkthrough with the property claims team.",
+      "gate": "Confirm the scope of the FCA update and label the checklist as MC practice prompts, not a regulator checklist.",
+      "measure": "Count checklist requests from relevant roles separately from booked meetings. Do not count passive downloads as enquiries."
+    },
+    "cyber-resilience-bill-2026-12": {
+      "title": "Cyber incident reporting and policy notice: who owns what?",
+      "timing": "Proposed: week of 11 January, subject to a fresh status check",
+      "channel": "Partner outreach",
+      "format": "Private broker briefing and handoff map",
+      "why": "The Bill’s progress is timely, but a generic legal update is already available. Use a scenario brokers can take to their clients.",
+      "steps": [
+        "Map three separate paths: statutory reporting, policy notification and communication within the incident team. Leave timing blank until counsel confirms the law and policy terms.",
+        "Ask Cyber Consultancy and a coverage lawyer to run a short fictional supplier outage with a broker relationship lead before wider use.",
+        "If it lands, offer the handoff map and a co-hosted tabletop. Keep client conversations distinct from public awareness activity."
+      ],
+      "cta": "Request the map or discuss a tabletop with the cyber team.",
+      "gate": "Recheck Royal Assent, commencement and current secondary legislation. Don’t imply every insured is in scope or offer a universal reporting deadline.",
+      "measure": "Track requests from broker or risk leads and scoped tabletop meetings."
+    },
+    "boyd-starstone-2026-12": {
+      "title": "From heads-up to notification: a broker PI briefing",
+      "timing": "Proposed: week of 11 January",
+      "channel": "Client email",
+      "format": "Two worked examples and a short partner-led briefing",
+      "why": "Peers explain the judgment; MC can show the practical difference to a broker handling a possible claim.",
+      "steps": [
+        "Ask a PI lawyer to create two fictional emails: an informational heads-up and an explicit escalation for review under a sample wording.",
+        "Use a targeted partner email and link to a one-page examples sheet. Add a LinkedIn excerpt only if the practice lead wants a separate, tracked public route.",
+        "Invite broker risk leads to discuss who reviews notification language and timing inside their firm. Debrief after two weeks."
+      ],
+      "cta": "Request the examples or book a PI notification briefing.",
+      "gate": "Check appeal status, policy wording and the preliminary-issue context immediately before use. Avoid definitive advice on whether any real email is valid.",
+      "measure": "Log qualified example or briefing requests and meetings by primary channel."
+    },
+    "iua-claims-ai-2026-12": {
+      "title": "AI-assisted claims triage: what the handler actually does",
+      "timing": "Proposed: week of 18 January",
+      "channel": "Partner outreach",
+      "format": "Annotated claim file and client demonstration",
+      "why": "Avoid another AI trend article. Show a claims lead exactly where the handler checks, corrects and owns the decision.",
+      "steps": [
+        "Use a wholly synthetic file. Mark what the tool surfaces, how the handler checks it and where their rationale is logged.",
+        "Have claims operations and governance review the example and pilot it in a private demo with one relationship lead.",
+        "If clients ask similar questions, turn the example into a short practice webinar rather than assuming broad demand."
+      ],
+      "cta": "Ask for the example or discuss checks for a claims pilot.",
+      "gate": "Use no real case or model data. Do not claim adoption rates, savings or performance unless independently cleared and evidenced.",
+      "measure": "Count requests for governance discussions and booked discovery meetings, not impressions."
+    },
+    "fca-cmc-housing-2026-12": {
+      "title": "Housing disrepair: build the repair timeline before the claim",
+      "timing": "Proposed: before the 26 January FCA response deadline",
+      "channel": "Webinar",
+      "format": "Small invite-only roundtable and triage sheet",
+      "why": "The deadline gives a reason to convene. The value is housing-specific practice, not a generic summary of claims management regulation.",
+      "steps": [
+        "Ask housing specialists which three repair and claims handoffs cause the most delay, such as initial inspection, follow-up and contemporaneous records.",
+        "Draft a fictional chronology and questions on fair triage. Invite housing risk and claims roles via approved relationships if the team can credibly lead the discussion.",
+        "Send the agreed takeaways after the session. If approvals slip, hold the proposed session rather than using a stale deadline as a false hook."
+      ],
+      "cta": "Register interest in the roundtable or ask for the triage sheet.",
+      "gate": "Present the report as interim. Do not imply legitimate claims are suspect or draft a regulatory response on MC’s behalf.",
+      "measure": "Separate registration and attendance from qualified follow-up requests and meetings."
+    },
+    "innventure-bi-2026-12": {
+      "title": "Renewal checklist for denial-of-access wording",
+      "timing": "Proposed: align with client renewal windows",
+      "channel": "Client email",
+      "format": "One-page clause comparison",
+      "why": "This is longer-lived value for placement and wordings teams, not a reason to send a breaking-news alert.",
+      "steps": [
+        "Compare how three hypothetical clauses define the trigger, limits and permission for additional spend.",
+        "Ask Coverage to review the sheet and place it into a renewal briefing for an approved pilot audience.",
+        "Offer a technical call only where a client flags a relevant clause or renewal question."
+      ],
+      "cta": "Request the comparison or talk to a coverage lawyer about renewal questions.",
+      "gate": "Check appeal status and use hypothetical clauses. Do not quote or compare actual client wordings.",
+      "measure": "Count qualified wordings review requests and resulting placement-team briefings."
+    },
+    "nhsr-board-oversight-2026-12": {
+      "title": "NHS board assurance on practitioner concerns",
+      "timing": "Proposed: use an existing January or February training slot",
+      "channel": "Webinar",
+      "format": "Board briefing with a fictional dashboard",
+      "why": "Make the NHS Resolution Insight usable for a board without using sensitive real examples or competing with technical case commentary.",
+      "steps": [
+        "Build a fictional board dashboard and ask which signals show that concerns are heard, handled fairly and produce organisational learning.",
+        "Ask Healthcare Regulatory and NHS employment to review where board assurance ends and case management begins.",
+        "Offer a tailored session to relevant trust governance or workforce leads through approved channels."
+      ],
+      "cta": "Ask about a board or governance-team briefing.",
+      "gate": "Review confidentiality, fairness and the applicable policy with the appropriate clinical governance and employment reviewers. Avoid treating a report as a new duty.",
+      "measure": "Track relevant briefing invitations and follow-up meetings separately from attendance."
+    },
+    "pra-dygist-2026-11": {
+      "title": "Claims surge: the 30-minute handoff rehearsal",
+      "timing": "Proposed: February, after testing interest",
+      "channel": "Partner outreach",
+      "format": "Invitation-only tabletop",
+      "why": "Use the PRA results as a timely reference while focusing on decisions claims teams can actually rehearse.",
+      "steps": [
+        "Define a fictional surge event and three decisions: authority to escalate, whether to notify, and who updates a coverage position.",
+        "Test interest with a small set of claims and reinsurance leads. Run a short private session if the practice team can supply facilitators.",
+        "Send participants a blank handoff map, not a scorecard or comparison with the PRA’s exercise."
+      ],
+      "cta": "Register interest in a rehearsal for a claims leadership team.",
+      "gate": "Keep the scenario fictional. Avoid claims about individual firms’ resilience or the prediction of a real event.",
+      "measure": "Track qualified requests and rehearsals actually booked."
+    },
+    "clyde-casualty-2026-12": {
+      "title": "Show, don’t claim: casualty bid proof sheet",
+      "timing": "Proposed: build before the next suitable casualty pitch",
+      "channel": "Other",
+      "format": "Internal bid enablement only",
+      "why": "The competitor move is a cue to strengthen MC’s evidence, not a topic for an external reply.",
+      "steps": [
+        "Create a three-column proof sheet: buyer problem, proposed capability, substantiated outcome.",
+        "Ask Casualty and Digital for one approved example and one time-bounded, comparable measure. Record where they may be used.",
+        "Trial the sheet with a bid lead. Keep it internal until permissions and supporting evidence are confirmed."
+      ],
+      "cta": "Internal: ask one bid lead to review it before the next pitch.",
+      "gate": "Do not name clients or imply an unsupported advantage without approved evidence. Don’t comment publicly on the competitor’s proposed transaction.",
+      "measure": "Record whether the proof sheet was actually used in a relevant bid; no external enquiry target."
+    },
+    "motor-repair-hire-2026-11": {
+      "title": "The repair-to-hire handoff: a Motor claims workshop",
+      "timing": "Proposed: January, or a suitable claims team session",
+      "channel": "Partner outreach",
+      "format": "Worked claims timeline and short workshop",
+      "why": "Use claims cost pressure as the hook, and give insurer teams a way to examine delays they can actually influence.",
+      "steps": [
+        "Build a fictional timeline from first notification through inspection, authorisation, repair and hire end.",
+        "Ask Motor and Credit Hire to mark place, owner and evidence for each handoff, including how the insured is kept mobile.",
+        "Pilot the exercise with a few insurer claims and repair-network leads before expanding."
+      ],
+      "cta": "Ask for the worked example or request a claims workshop.",
+      "gate": "Do not infer a cause from industry-wide payouts or claim an unsupported savings figure. Legal and operations teams should review the fictional examples.",
+      "measure": "Track qualified workshop requests, meetings and baseline data offered for a follow-up review."
+    },
+    "gi-value-measures-2026-12": {
+      "title": "What to keep in the 2026 general insurance reporting pack",
+      "timing": "Proposed: late January, before the FCA’s 28 February data deadline",
+      "channel": "Client email",
+      "format": "One-page reporting and evidence checklist",
+      "why": "A narrow rules change gives MC a chance to help before the next reporting cycle, without turning the communication into a generic regulatory digest.",
+      "steps": [
+        "Set out the two transitional optional fields, then show separately where core reporting and fair-value evidence remain relevant.",
+        "Have a regulatory reviewer check dates, applicability and wording. Send only to a relevant opt-in product, claims and compliance audience after approval.",
+        "Offer a brief discussion on claims evidence needed for product governance, where appropriate."
+      ],
+      "cta": "Request the checklist or discuss evidence for a product review.",
+      "gate": "Check the Handbook and current FCA reporting guidance immediately before use. Do not imply that optional reporting removes a governance duty.",
+      "measure": "Track qualified checklist replies and reporting or governance review meetings."
+    },
+    "gi-fos-claims-2026-11": {
+      "title": "When a claim stalls: can the customer tell what happens next?",
+      "timing": "Proposed: pilot with a product or complaints team in January or February",
+      "channel": "Webinar",
+      "format": "Cross-product communications clinic",
+      "why": "Rather than re-run the property oversight brief, test the actual wording and follow-up process from the customer’s side.",
+      "steps": [
+        "Use two fictional examples involving different products and an appointed agent.",
+        "Ask attendees to rewrite the update to say what is pending, who will act, when the customer will hear again and how to get support.",
+        "Send a short supervisor checklist to attendees through approved channels."
+      ],
+      "cta": "Request the supervisor checklist or a claims communications clinic.",
+      "gate": "Check confidentiality, accessibility and review separately for each product. Present the thematic report as practice insight, not a new rule.",
+      "measure": "Track relevant checklist requests and clinic bookings, separate from attendance."
+    }
   },
-  "cyber-resilience-bill-2026-12": {
-    "title": "Cyber incident reporting and policy notice: who owns what?",
-    "timing": "Proposed: week of 11 January, subject to a fresh status check",
-    "channel": "Partner outreach",
-    "format": "Private broker briefing and handoff map",
-    "why": "The Bill’s progress is timely, but a generic legal update is already available. Use a scenario brokers can take to their clients.",
-    "steps": [
-      "Map three separate paths: statutory reporting, policy notification and communication within the incident team. Leave timing blank until counsel confirms the law and policy terms.",
-      "Ask Cyber Consultancy and a coverage lawyer to run a short fictional supplier outage with a broker relationship lead before wider use.",
-      "If it lands, offer the handoff map and a co-hosted tabletop. Keep client conversations distinct from public awareness activity."
-    ],
-    "cta": "Request the map or discuss a tabletop with the cyber team.",
-    "gate": "Recheck Royal Assent, commencement and current secondary legislation. Don’t imply every insured is in scope or offer a universal reporting deadline.",
-    "measure": "Track requests from broker or risk leads and scoped tabletop meetings."
-  },
-  "boyd-starstone-2026-12": {
-    "title": "From heads-up to notification: a broker PI briefing",
-    "timing": "Proposed: week of 11 January",
-    "channel": "Client email",
-    "format": "Two worked examples and a short partner-led briefing",
-    "why": "Peers explain the judgment; MC can show the practical difference to a broker handling a possible claim.",
-    "steps": [
-      "Ask a PI lawyer to create two fictional emails: an informational heads-up and an explicit escalation for review under a sample wording.",
-      "Use a targeted partner email and link to a one-page examples sheet. Add a LinkedIn excerpt only if the practice lead wants a separate, tracked public route.",
-      "Invite broker risk leads to discuss who reviews notification language and timing inside their firm. Debrief after two weeks."
-    ],
-    "cta": "Request the examples or book a PI notification briefing.",
-    "gate": "Check appeal status, policy wording and the preliminary-issue context immediately before use. Avoid definitive advice on whether any real email is valid.",
-    "measure": "Log qualified example or briefing requests and meetings by primary channel."
-  },
-  "iua-claims-ai-2026-12": {
-    "title": "AI-assisted claims triage: what the handler actually does",
-    "timing": "Proposed: week of 18 January",
-    "channel": "Partner outreach",
-    "format": "Annotated claim file and client demonstration",
-    "why": "Avoid another AI trend article. Show a claims lead exactly where the handler checks, corrects and owns the decision.",
-    "steps": [
-      "Use a wholly synthetic file. Mark what the tool surfaces, how the handler checks it and where their rationale is logged.",
-      "Have claims operations and governance review the example and pilot it in a private demo with one relationship lead.",
-      "If clients ask similar questions, turn the example into a short practice webinar rather than assuming broad demand."
-    ],
-    "cta": "Ask for the example or discuss checks for a claims pilot.",
-    "gate": "Use no real case or model data. Do not claim adoption rates, savings or performance unless independently cleared and evidenced.",
-    "measure": "Count requests for governance discussions and booked discovery meetings, not impressions."
-  },
-  "fca-cmc-housing-2026-12": {
-    "title": "Housing disrepair: build the repair timeline before the claim",
-    "timing": "Proposed: before the 26 January FCA response deadline",
-    "channel": "Webinar",
-    "format": "Small invite-only roundtable and triage sheet",
-    "why": "The deadline gives a reason to convene. The value is housing-specific practice, not a generic summary of claims management regulation.",
-    "steps": [
-      "Ask housing specialists which three repair and claims handoffs cause the most delay, such as initial inspection, follow-up and contemporaneous records.",
-      "Draft a fictional chronology and questions on fair triage. Invite housing risk and claims roles via approved relationships if the team can credibly lead the discussion.",
-      "Send the agreed takeaways after the session. If approvals slip, hold the proposed session rather than using a stale deadline as a false hook."
-    ],
-    "cta": "Register interest in the roundtable or ask for the triage sheet.",
-    "gate": "Present the report as interim. Do not imply legitimate claims are suspect or draft a regulatory response on MC’s behalf.",
-    "measure": "Separate registration and attendance from qualified follow-up requests and meetings."
-  },
-  "innventure-bi-2026-12": {
-    "title": "Renewal checklist for denial-of-access wording",
-    "timing": "Proposed: align with client renewal windows",
-    "channel": "Client email",
-    "format": "One-page clause comparison",
-    "why": "This is longer-lived value for placement and wordings teams, not a reason to send a breaking-news alert.",
-    "steps": [
-      "Compare how three hypothetical clauses define the trigger, limits and permission for additional spend.",
-      "Ask Coverage to review the sheet and place it into a renewal briefing for an approved pilot audience.",
-      "Offer a technical call only where a client flags a relevant clause or renewal question."
-    ],
-    "cta": "Request the comparison or talk to a coverage lawyer about renewal questions.",
-    "gate": "Check appeal status and use hypothetical clauses. Do not quote or compare actual client wordings.",
-    "measure": "Count qualified wordings review requests and resulting placement-team briefings."
-  },
-  "nhsr-board-oversight-2026-12": {
-    "title": "NHS board assurance on practitioner concerns",
-    "timing": "Proposed: use an existing January or February training slot",
-    "channel": "Webinar",
-    "format": "Board briefing with a fictional dashboard",
-    "why": "Make the NHS Resolution Insight usable for a board without using sensitive real examples or competing with technical case commentary.",
-    "steps": [
-      "Build a fictional board dashboard and ask which signals show that concerns are heard, handled fairly and produce organisational learning.",
-      "Ask Healthcare Regulatory and NHS employment to review where board assurance ends and case management begins.",
-      "Offer a tailored session to relevant trust governance or workforce leads through approved channels."
-    ],
-    "cta": "Ask about a board or governance-team briefing.",
-    "gate": "Review confidentiality, fairness and the applicable policy with the appropriate clinical governance and employment reviewers. Avoid treating a report as a new duty.",
-    "measure": "Track relevant briefing invitations and follow-up meetings separately from attendance."
-  },
-  "pra-dygist-2026-11": {
-    "title": "Claims surge: the 30-minute handoff rehearsal",
-    "timing": "Proposed: February, after testing interest",
-    "channel": "Partner outreach",
-    "format": "Invitation-only tabletop",
-    "why": "Use the PRA results as a timely reference while focusing on decisions claims teams can actually rehearse.",
-    "steps": [
-      "Define a fictional surge event and three decisions: authority to escalate, whether to notify, and who updates a coverage position.",
-      "Test interest with a small set of claims and reinsurance leads. Run a short private session if the practice team can supply facilitators.",
-      "Send participants a blank handoff map, not a scorecard or comparison with the PRA’s exercise."
-    ],
-    "cta": "Register interest in a rehearsal for a claims leadership team.",
-    "gate": "Keep the scenario fictional. Avoid claims about individual firms’ resilience or the prediction of a real event.",
-    "measure": "Track qualified requests and rehearsals actually booked."
-  },
-  "clyde-casualty-2026-12": {
-    "title": "Show, don’t claim: casualty bid proof sheet",
-    "timing": "Proposed: build before the next suitable casualty pitch",
-    "channel": "Other",
-    "format": "Internal bid enablement only",
-    "why": "The competitor move is a cue to strengthen MC’s evidence, not a topic for an external reply.",
-    "steps": [
-      "Create a three-column proof sheet: buyer problem, proposed capability, substantiated outcome.",
-      "Ask Casualty and Digital for one approved example and one time-bounded, comparable measure. Record where they may be used.",
-      "Trial the sheet with a bid lead. Keep it internal until permissions and supporting evidence are confirmed."
-    ],
-    "cta": "Internal: ask one bid lead to review it before the next pitch.",
-    "gate": "Do not name clients or imply an unsupported advantage without approved evidence. Don’t comment publicly on the competitor’s proposed transaction.",
-    "measure": "Record whether the proof sheet was actually used in a relevant bid; no external enquiry target."
-  },
-  "motor-repair-hire-2026-11": {
-    "title": "The repair-to-hire handoff: a Motor claims workshop",
-    "timing": "Proposed: January, or a suitable claims team session",
-    "channel": "Partner outreach",
-    "format": "Worked claims timeline and short workshop",
-    "why": "Use claims cost pressure as the hook, and give insurer teams a way to examine delays they can actually influence.",
-    "steps": [
-      "Build a fictional timeline from first notification through inspection, authorisation, repair and hire end.",
-      "Ask Motor and Credit Hire to mark place, owner and evidence for each handoff, including how the insured is kept mobile.",
-      "Pilot the exercise with a few insurer claims and repair-network leads before expanding."
-    ],
-    "cta": "Ask for the worked example or request a claims workshop.",
-    "gate": "Do not infer a cause from industry-wide payouts or claim an unsupported savings figure. Legal and operations teams should review the fictional examples.",
-    "measure": "Track qualified workshop requests, meetings and baseline data offered for a follow-up review."
-  },
-  "gi-value-measures-2026-12": {
-    "title": "What to keep in the 2026 general insurance reporting pack",
-    "timing": "Proposed: late January, before the FCA’s 28 February data deadline",
-    "channel": "Client email",
-    "format": "One-page reporting and evidence checklist",
-    "why": "A narrow rules change gives MC a chance to help before the next reporting cycle, without turning the communication into a generic regulatory digest.",
-    "steps": [
-      "Set out the two transitional optional fields, then show separately where core reporting and fair-value evidence remain relevant.",
-      "Have a regulatory reviewer check dates, applicability and wording. Send only to a relevant opt-in product, claims and compliance audience after approval.",
-      "Offer a brief discussion on claims evidence needed for product governance, where appropriate."
-    ],
-    "cta": "Request the checklist or discuss evidence for a product review.",
-    "gate": "Check the Handbook and current FCA reporting guidance immediately before use. Do not imply that optional reporting removes a governance duty.",
-    "measure": "Track qualified checklist replies and reporting or governance review meetings."
-  },
-  "gi-fos-claims-2026-11": {
-    "title": "When a claim stalls: can the customer tell what happens next?",
-    "timing": "Proposed: pilot with a product or complaints team in January or February",
-    "channel": "Webinar",
-    "format": "Cross-product communications clinic",
-    "why": "Rather than re-run the property oversight brief, test the actual wording and follow-up process from the customer’s side.",
-    "steps": [
-      "Use two fictional examples involving different products and an appointed agent.",
-      "Ask attendees to rewrite the update to say what is pending, who will act, when the customer will hear again and how to get support.",
-      "Send a short supervisor checklist to attendees through approved channels."
-    ],
-    "cta": "Request the supervisor checklist or a claims communications clinic.",
-    "gate": "Check confidentiality, accessibility and review separately for each product. Present the thematic report as practice insight, not a new rule.",
-    "measure": "Track relevant checklist requests and clinic bookings, separate from attendance."
+  "featured": {
+    "title": "Run one small property-claims pilot before committing to more content.",
+    "body": "Lead with the delegated claims checklist for a small opt-in pilot. Develop the broker PI examples and the cyber handoff map in parallel only if their practice teams buy in. Keep the casualty competitor response internal."
   }
-};
+}

@@ -1,8 +1,30 @@
 "use strict";
+(async()=>{
 const $ = id => document.getElementById(id);
 const STORE = 'mc-showcase-radar-v1';
-const { signals, checked } = globalThis.RADAR_FEED;
-const plans = globalThis.RADAR_PLANS;
+const editionFormat = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const formatEdition = id => editionFormat.format(new Date(id+'T12:00:00Z'));
+const editionsUrl = new URL('editions/',location.href);
+const cache=new Map();
+async function getJSON(url){
+  const response=await fetch(url,{cache:'no-cache'});
+  if(!response.ok)throw Error('The edition could not be read.');
+  return response.json();
+}
+const dates=/^\d{4}-\d{2}-\d{2}$/;
+const manifest=await getJSON(new URL('index.json',editionsUrl));
+if(!Array.isArray(manifest.editions)||!manifest.editions.every(id=>typeof id==='string'&&dates.test(id))||!manifest.editions.includes(manifest.current))throw Error('Edition list is invalid.');
+async function loadEdition(id){
+  if(!manifest.editions.includes(id))throw Error('That edition is not available.');
+  if(!cache.has(id)) {
+    const data=await getJSON(new URL(id+'.json',editionsUrl));
+    if(data.id!==id||!Array.isArray(data.signals)||!data.plans)throw Error('The edition is incomplete.');
+    cache.set(id,data);
+  }
+  return cache.get(id);
+}
+let edition,signals=[],plans={},focusedStory='',pending=0;
+const isArchive=()=>edition?.id!==manifest.current;
 const labels = { act:'Act now', watch:'Watch', internal:'Internal only' };
 const numeric = ['visits','enquiries','meetings','assists'];
 const channels = ['LinkedIn','Client email','Webinar','Partner outreach','Other'];
@@ -74,21 +96,60 @@ function evidenceFor(s, sections=['original','peer']) {
   return box;
 }
 function line(dl,label,value) { add(dl,node('dt',label),node('dd',value)); }
-function brief(s) {
+function storyUrl(s,id=edition.id){
+  const u=new URL('index.html',location.href);
+  u.hash='opportunity/'+id+'/'+s.id;
+  return u.href;
+}
+function brief(s,id,plan) {
+  const links=(name,rows)=>rows?.length ? name+':\n'+rows.map(x=>x[0]+': '+x[1]).join('\n') : name+': None linked in this edition.';
   return [
-    'MC working brief: '+s.title,
-    'Source date: '+s.date,
+    'MC OPPORTUNITY RADAR',
+    s.title,
+    'Edition: '+formatEdition(id)+' | Source date: '+s.date+' | '+labels[s.priority]+' | '+s.topic,
+    'Online edition link: '+storyUrl(s,id),
     'Verified development: '+s.fact,
     'Audience: '+s.audience,
     'Suggested practice team: '+s.owner,
     'Suggested angle: '+s.angle,
     'Peer coverage checked: '+s.peer,
-    'Where MC can differ: '+s.gap,
+    'Where MC could differ: '+s.gap,
     'Suggested next step: '+s.next,
     'Measurement: '+s.proof,
-    'Sources checked:', ...s.sources.concat(s.peers,s.background??[]).map(x=>x[0]+': '+x[1]),
-    'Internal working brief. Practice-team review before external use.'
-  ].join('\n\n');
+    ...(plan?['Suggested marketing activity: '+plan.title,
+      [plan.timing,plan.format,plan.channel].join(' | '),
+      plan.why,
+      plan.steps.map((step,i)=>(i+1)+'. '+step).join('\n'),
+      'Call to action: '+plan.cta,'Before use: '+plan.gate,'Measure: '+plan.measure]:[]),
+    links('Original sources',s.sources),links('Peer or market coverage',s.peers),
+    ...(s.background?.length?[links('Background',s.background)]:[]),
+    'Working brief for practice-team review. Proposed activity, not an approved communication.'
+  ].join('\n\n')+'\n';
+}
+function shareControls(s){
+  const id=edition.id,plan=plans[s.id],permalink=storyUrl(s,id),payload=brief(s,id,plan);
+  const details=node('details',undefined,'share-controls');
+  const input=node('input');input.readOnly=true;input.type='url';input.value=permalink;
+  input.setAttribute('aria-label','Permanent link to this opportunity');
+  const feedback=node('p','','share-status');feedback.setAttribute('role','status');
+  const shareCopy=async(value,message)=>{
+    try{await navigator.clipboard.writeText(value);feedback.textContent=message;}
+    catch{
+      let area=details.querySelector('textarea');
+      if(!area){area=node('textarea');area.rows=5;area.readOnly=true;area.setAttribute('aria-label','Text to copy manually');details.append(area);}
+      area.value=value;area.focus();area.select();feedback.textContent='Text selected. Use Ctrl+C or Copy.';
+    }
+  };
+  const urlAnchor=node('a','Open just this opportunity');urlAnchor.href=permalink;
+  const actions=add(node('div',undefined,'rowactions'),
+    button('Copy link',()=>shareCopy(permalink,'Link copied.')),button('Copy text',()=>shareCopy(payload,'Plain text copied.')),
+    button('Download text (.txt)',()=>{
+      const url=URL.createObjectURL(new Blob([payload],{type:'text/plain;charset=utf-8'}));
+      const a=node('a');a.href=url;a.download='mc-radar-'+id+'-'+s.id+'.txt';
+      document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+      feedback.textContent='Plain-text download started.';
+    }));
+  return add(details,node('summary','Share opportunity'),node('p','This link opens this opportunity in its dated edition. The plain-text version can be read offline.','share-help'),input,actions,urlAnchor,feedback);
 }
 async function copy(value, message) {
   try { await navigator.clipboard.writeText(value); status(message); }
@@ -109,9 +170,11 @@ function toggle(s) {
 }
 function renderSignals() {
   const list=$('signals'); list.replaceChildren();
-  const filter=$('filter').value, topic=$('topic').value;
-  const terms=$('query').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const filter=focusedStory?'all':$('filter').value, topic=focusedStory?'all':$('topic').value;
+  $('single-story').hidden=!focusedStory;$('filters').hidden=!!focusedStory;
+  const terms=(focusedStory?'':$('query').value).trim().toLowerCase().split(/\s+/).filter(Boolean);
   for (const s of signals) {
+    if(focusedStory&&s.id!==focusedStory)continue;
     const queued=state.queue.includes(s.id);
     if (filter!=='all' && (filter==='saved'? !queued : s.priority!==filter)) continue;
     if (topic!=='all' && s.topic!==topic) continue;
@@ -119,16 +182,18 @@ function renderSignals() {
     if (!terms.every(t=>searchable.includes(t))) continue;
     const card=node('article',undefined,'box signal'), dl=node('dl');
     line(dl,'Who to brief',s.owner); line(dl,'Who it’s for',s.audience);
+    card.id='opportunity-'+s.id;card.tabIndex=-1;
+    if(focusedStory)card.classList.add('single-signal');
     line(dl,'MC angle',s.angle); line(dl,'Next move',s.next);
     const q=button(queued?'Remove from queue':'Add to queue',()=>toggle(s)); q.dataset.queueFor=s.id; q.setAttribute('aria-pressed',queued);
-    const actions=add(node('div',undefined,'rowactions'),q,button('Copy practice brief',()=>copy(brief(s),'Practice brief copied.')));
+    const actions=node('div',undefined,'rowactions');if(!isArchive())actions.append(q);
     actions.append(button('Suggested activity',()=>openActivity(s)));
     add(card,add(node('div',undefined,'flagrow'),node('span',labels[s.priority],'flag '+s.priority),node('span',s.kind+' · '+s.date)),
-      node('h3',s.title),p(s.fact),evidenceFor(s),dl,actions);
+      node('h3',s.title),p(s.fact),evidenceFor(s),dl,actions,shareControls(s));
     list.append(card);
   }
   const count=list.children.length;
-  $('signal-count').textContent=count+' of '+signals.length+' opportunities';
+  $('signal-count').textContent=focusedStory?'1 opportunity · '+formatEdition(edition.id):count+' of '+signals.length+' opportunities';
   if (!count) list.append(node('p','No matching stories. Change the filters or clear your search.','empty'));
 }
 function renderPeers() {
@@ -172,27 +237,34 @@ function renderMarketing() {
     const ol=node('ol',undefined,'plan-steps');
     for(const step of plan.steps) ol.append(node('li',step));
     const actions=add(node('div',undefined,'rowactions'),button('Copy activity plan',()=>copy(actionBrief(s,plan),'Activity plan copied.')));
-    if(s.priority!=='internal') actions.append(button('Start campaign record',()=>{setView('results');openForm(null,s,plan);},'primary'));
+    if(s.priority!=='internal'&&!isArchive()) actions.append(button('Start campaign record',()=>{setView('results');openForm(null,s,plan);},'primary'));
     add(card,head,node('h3',plan.title),p(plan.why),node('h4','What to do'),ol,dl,evidenceFor(s,['original']),actions);
     list.append(card);
   }
 }
-function openActivity(s) {
-  setView('marketing','activity-'+s.id);
-  const card=$('activity-'+s.id); card?.focus({preventScroll:true});card?.scrollIntoView({block:'start'});
+function focusCard(id){
+  const card=$(id);card?.focus({preventScroll:true});card?.scrollIntoView({block:'start'});
 }
-function setView(name, fragment) {
-  for (const b of document.querySelectorAll('[data-view]')) {
+function openActivity(s){
+  setView('marketing','plan/'+edition.id+'/'+s.id);
+  focusCard('activity-'+s.id);
+}
+function setView(name,fragment,write=true) {
+  for(const b of document.querySelectorAll('[data-view]')){
     const active=b.dataset.view===name;
     b.setAttribute('aria-pressed',active);
     $(b.dataset.view+'-view').hidden=!active;
   }
-  const target=fragment??(name==='marketing'?'marketing-activity':name==='radar'?'':name);
-  history.replaceState(null,'',target?'#'+target:location.pathname+location.search);
+  $('edition-tabs').hidden=!['radar','peers','marketing'].includes(name);
+  $('edition-summary').hidden=$('edition-tabs').hidden;
+  const suffix=isArchive()?'/'+edition.id:'';
+  const target=fragment??(name==='marketing'?'marketing-activity'+suffix:name==='method'?'how-it-works':
+    name==='radar'?(focusedStory?'opportunity/'+edition.id+'/'+focusedStory:isArchive()?'edition/'+edition.id:''):name+(name==='peers'?suffix:''));
+  if(write)history.replaceState(null,'',target?'#'+target:location.pathname+location.search);
   const fallback=document.querySelector('.copy-fallback');
-  if (fallback) fallback.remove();
+  if(fallback)fallback.remove();
   status('');
-  if(name==='results') renderCampaigns();
+  if(name==='results')renderCampaigns();
 }
 const number = n => n.toLocaleString('en-GB');
 function total(key) {
@@ -209,7 +281,7 @@ function renderCampaigns() {
   const ordered=[...state.campaigns].sort((a,b)=>(b.enquiries??-1)-(a.enquiries??-1)||b.launch.localeCompare(a.launch));
   for (const c of ordered) {
     const card=add(node('article',undefined,'box campaign'),node('h3',c.campaign),node('p',[c.channel,c.stage,c.launch].filter(Boolean).join(' · '),'flagrow'));
-    if (c.signal) {const s=signals.find(x=>x.id===c.signal); if(s) card.append(p('Radar: '+s.title));}
+    if (c.signal) {const s=(cache.get(manifest.current)?.signals??signals).find(x=>x.id===c.signal); if(s) card.append(p('Radar: '+s.title));}
     card.append(p([['Direct',c.enquiries],['Meetings',c.meetings],['Clicks',c.visits],['Assisted',c.assists]].map(([k,v])=>k+': '+(v===null?'not measured':number(v))).join(' · ')));
     const actions=add(node('div',undefined,'rowactions'),button('Edit record',()=>openForm(c)));
     if (tagged(c)) actions.append(button('Copy tagged link',()=>copy(tagged(c),'Tagged link copied.')));
@@ -281,12 +353,52 @@ async function restore(e) {
     const ok=save(next); closeForm(); renderSignals(); renderCampaigns(); status(ok?'Backup restored.':'Backup opened for this session only.',!ok);
   }catch{status('Could not restore this file. Choose a valid MC radar JSON backup.',true);}
 }
-$('checked').textContent=checked;
-for(const s of signals){const opt=node('option',s.title);opt.value=s.id;$('signal').append(opt);}
-for(const t of [...new Set(signals.map(s=>s.topic))].sort()) {
-  const option=node('option',t); option.value=t; $('topic').append(option);
+const latest=await loadEdition(manifest.current);
+for(const s of latest.signals){const opt=node('option',s.title);opt.value=s.id;$('signal').append(opt);}
+function populate(){
+  $('checked').textContent=edition.checked;
+  $('edition-label').textContent=isArchive()?'Archived edition':'Latest edition';
+  $('edition-summary').textContent=edition.summary||'Public-source edition.';
+  $('activity-pick').hidden=!edition.featured;
+  $('featured-title').textContent=edition.featured?.title??'';
+  $('featured-body').textContent=edition.featured?.body??'';
+  $('filter').value='all';$('query').value='';$('topic').options.length=1;
+  $('filter').querySelector('[value="saved"]').hidden=isArchive();
+  for(const t of [...new Set(signals.map(s=>s.topic))].sort()){
+    const option=node('option',t);option.value=t;$('topic').append(option);
+  }
+  for(const b of $('edition-tabs').querySelectorAll('button'))b.setAttribute('aria-pressed',String(edition.id===b.dataset.edition));
+  renderSignals();renderPeers();renderMarketing();
 }
-for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>setView(b.dataset.view));
+async function route(id,view='radar',story='',fragment,scroll=false,write=true){
+  const request=++pending;
+  $('edition-error').hidden=true;
+  try{
+    const data=await loadEdition(id);
+    if(request!==pending)return;
+    const items=data.signals;
+    if(story&&!items.some(x=>x.id===story))throw Error('That opportunity is not in this edition.');
+    edition=data;signals=items;plans=data.plans;
+    focusedStory=view==='radar'?story:'';
+    populate();setView(view,fragment,write);
+    if(scroll&&story)focusCard((view==='marketing'?'activity-':'opportunity-')+story);
+  }catch(err){
+    if(request!==pending)return;
+    if(!edition){edition=latest;signals=latest.signals;plans=latest.plans;populate();setView('radar',undefined,false);}
+    $('edition-error').textContent=err.message+' Choose a dated edition to continue.';
+    $('edition-error').hidden=false;
+  }
+}
+for(const id of [...manifest.editions].sort().reverse()){
+  const title=(id===manifest.current?'Latest · ':'')+formatEdition(id);
+  const b=button(title,()=>route(id));b.dataset.edition=id;$('edition-tabs').append(b);
+}
+for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>{
+  const to=b.dataset.view;
+  if(to==='radar'){focusedStory='';renderSignals();}
+  if(edition)setView(to);
+});
+$('show-edition').addEventListener('click',()=>{focusedStory='';renderSignals();setView('radar');$('story-heading').tabIndex=-1;$('story-heading').focus();});
 $('filter').addEventListener('change',renderSignals);
 $('topic').addEventListener('change',renderSignals);
 $('query').addEventListener('input',renderSignals);
@@ -299,12 +411,22 @@ $('tag-copy').addEventListener('click',()=>copy($('tagged').value,'Tagged link c
 $('export').addEventListener('click',backup);
 $('import').addEventListener('click',()=>$('backup').click());
 $('backup').addEventListener('change',restore);
-renderSignals(); renderPeers(); renderMarketing();
 function readFragment() {
-  const fragment=location.hash.slice(1), story=signals.find(s=>'activity-'+s.id===fragment);
-  if(story) openActivity(story);
-  else if(fragment==='marketing-activity')setView('marketing');
-  else if(['results','peers'].includes(fragment))setView(fragment);
-  else if(!fragment)setView('radar');
+  const fragment=location.hash.slice(1), parts=fragment.split('/');
+  const [type,id,story]=parts;
+  if(type==='opportunity'&&parts.length===3)return route(id,'radar',story,fragment,true,false);
+  if(type==='plan'&&parts.length===3)return route(id,'marketing',story,fragment,true,false);
+  if(type==='edition'&&parts.length===2)return route(id,'radar','',fragment,false,false);
+  if(type.startsWith('activity-'))return route(manifest.current,'marketing',type.slice(9),fragment,true,false);
+  if(type==='marketing-activity')return route(id||manifest.current,'marketing','',fragment,false,false);
+  if(type==='peers')return route(id||manifest.current,'peers','',fragment,false,false);
+  if(type==='how-it-works')return route(manifest.current,'method','',fragment,false,false);
+  if(type==='results')return route(manifest.current,'results','',fragment,false,false);
+  return route(manifest.current,'radar','',undefined,false,false);
 }
-readFragment(); window.addEventListener('hashchange',readFragment); if(notice)status(notice,true);
+await readFragment(); window.addEventListener('hashchange',readFragment); if(notice)status(notice,true);
+})().catch(()=>{
+  const error=document.getElementById('edition-error');
+  error.textContent='The radar could not load. Reload this page to try again.';
+  error.hidden=false;
+});

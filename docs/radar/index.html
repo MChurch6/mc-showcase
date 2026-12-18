@@ -4,17 +4,21 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="description" content="A portfolio demo of marketing research across the London Market and UK insurance: sourced opportunities, peer coverage and campaign outcomes.">
 <title>MC | London Market Radar</title>
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="radar.css?v=showcase-1">
-<script src="mc-radar-data.js?v=mc-1" defer></script><script src="radar.js?v=mc-1" defer></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="radar.css?v=editions-1">
+<script src="radar.js?v=editions-1" defer></script>
 </head>
 <body><a class="skip-link" href="#workspace">Skip to content</a>
 <p class="demo-note" role="note">Showcase copy: use fictional campaign names and figures only. Saved changes stay in this browser.</p><main id="workspace" class="radar" tabindex="-1">
 <header class="mast"><p>MC MARKETING <span> / </span> UK INSURANCE</p><p class="private"><span></span> Portfolio demo</p></header>
-<section class="intro"><div><p class="eyebrow">INSURANCE INTELLIGENCE</p><h1>Opportunity radar</h1><p class="leadcopy">Find a story worth acting on. Read the original sources, see how peers covered the story, and plan activity you can measure.</p></div><aside><span class="eyebrow">RESEARCH CHECKED</span><strong id="checked">17 December 2026</strong><span>Public sources. Curated snapshot.</span></aside></section>
-<nav class="views" aria-label="Workspace views"><button type="button" data-view="radar" aria-pressed="true">Opportunity radar</button><button type="button" data-view="peers" aria-pressed="false">Peer coverage</button><button type="button" data-view="marketing" aria-pressed="false">Marketing activity</button><button type="button" data-view="results" aria-pressed="false">Enquiry tracker</button></nav>
+<section class="intro"><div><p class="eyebrow">INSURANCE INTELLIGENCE</p><h1>Opportunity radar</h1><p class="leadcopy">Find a story worth acting on. Read the original sources, see how peers covered the story, and plan activity you can measure.</p></div><aside><span class="eyebrow">RESEARCH CHECKED</span><strong id="checked">Loading…</strong><span id="edition-label">Public sources. Curated snapshot.</span></aside></section>
+<nav class="views" aria-label="Workspace views"><button type="button" data-view="radar" aria-pressed="true">Opportunity radar</button><button type="button" data-view="peers" aria-pressed="false">Peer coverage</button><button type="button" data-view="marketing" aria-pressed="false">Marketing activity</button><button type="button" data-view="results" aria-pressed="false">Enquiry tracker</button><button type="button" data-view="method" aria-pressed="false">How it works</button></nav>
+<nav id="edition-tabs" class="views edition-tabs" aria-label="Dated radar editions"></nav>
+<p id="edition-summary" class="edition-summary"></p>
+<p id="edition-error" role="alert" hidden></p>
 <section id="radar-view" aria-labelledby="story-heading">
 <div class="sectionhead"><div><h2 id="story-heading">What’s worth MC’s time?</h2><p>Original material on every story, with related coverage shown separately.</p></div></div>
-<div class="filters"><label for="filter">Priority <select id="filter"><option value="all">All priorities</option><option value="act">Act now</option><option value="watch">Watch</option><option value="internal">Internal only</option><option value="saved">In my queue</option></select></label>
+<div id="single-story" class="single-story" hidden><span>Shared opportunity</span><button id="show-edition" type="button">Show all in this edition</button></div>
+<div class="filters" id="filters"><label for="filter">Priority <select id="filter"><option value="all">All priorities</option><option value="act">Act now</option><option value="watch">Watch</option><option value="internal">Internal only</option><option value="saved">In my queue</option></select></label>
 <label for="topic">Practice area <select id="topic"><option value="all">All practice areas</option></select></label>
 <label for="query">Search the radar <input type="search" id="query" placeholder="e.g. claims, cyber, NHS"></label></div>
 <p id="signal-count" class="signal-count" aria-live="polite"></p>
@@ -26,13 +30,22 @@
 </section>
 <section id="marketing-view" hidden aria-labelledby="marketing-heading">
 <div class="sectionhead"><div><h2 id="marketing-heading" tabindex="-1">Suggested marketing activity</h2><p>What to make, who it’s for, where to put it and how to judge whether it worked. Dates and channels are proposals, not bookings or commitments.</p></div></div>
-<aside class="box activity-pick">
+<aside class="box activity-pick" id="activity-pick" hidden>
 <p class="eyebrow">WHERE I’D START</p>
-<h3>Run one small property-claims pilot before committing to more content.</h3>
-<p>Lead with the delegated claims checklist for a small opt-in pilot. Develop the broker PI examples and the cyber handoff map in parallel only if their practice teams buy in. Keep the casualty competitor response internal.</p>
+<h3 id="featured-title"></h3>
+<p id="featured-body"></p>
 </aside>
 <div id="marketing-cards" class="marketing-cards"></div>
 </section>
+<section id="method-view" hidden aria-labelledby="method-heading">
+<div class="sectionhead"><div><h2 id="method-heading">How the radar works</h2><p>A weekly review of public sources, curated for UK insurance and the London Market. It isn’t a live feed or an exhaustive news search.</p></div></div>
+<div class="method-grid">
+<article class="box"><p class="eyebrow">01 / SCAN</p><h3>Start with the original material</h3><p>Check the FCA and PRA for regulation and supervision; Lloyd’s, the LMA, IUA and ABI for market developments; and Find Case Law, Parliament, the Ministry of Justice, the Financial Ombudsman and NHS Resolution when relevant. Look across Motor, General Insurance, Property and Coverage, Financial Lines, Claims and Casualty, Cyber, Healthcare and wider market risks.</p></article>
+<article class="box"><p class="eyebrow">02 / VERIFY</p><h3>Check what actually changed</h3><p>Find the original judgment, report, consultation or announcement. Distinguish proposals and interim findings from final rules or decisions. Compare what the source says with a selection of public peer briefings. A suggested gap is an editorial judgment, not proof nobody else has covered it.</p></article>
+<article class="box"><p class="eyebrow">03 / PRIORITISE</p><h3>Pick the right next move</h3><p><strong>Act now:</strong> a verified change, a specific audience and something useful to do. <strong>Watch:</strong> relevant, but wait for a decision, deadline or clearer audience need. <strong>Internal only:</strong> useful for planning or positioning, not for promotion.</p></article>
+<article class="box"><p class="eyebrow">04 / MEASURE</p><h3>Turn a story into something testable</h3><p>Each plan names who to brief, what to make and how to judge the response. Track qualified replies, review requests and booked meetings separately from clicks. The demo tracker is browser-local and has no CRM or analytics connection.</p></article>
+<article class="box"><p class="eyebrow">05 / PRESERVE</p><h3>Keep a dated edition</h3><p>The review runs on Mondays. Each new edition carries forward relevant items and freezes the preceding edition under its date, even when there is no material change. A shared opportunity link opens the exact edition you sent. Archives preserve published stories, sources, peer coverage and plans, not your private queue or campaign entries.</p></article>
+</div></section>
 <section id="results-view" hidden aria-labelledby="results-heading">
 <div class="sectionhead"><div><h2 id="results-heading">Which work leads to enquiries?</h2><p>Add a separate record for each campaign and channel. Use aggregate counts only, with no client or matter details.</p></div><button type="button" id="new" class="primary">New campaign record</button></div>
 <div id="stats" class="stats"></div>
