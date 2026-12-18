@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB" data-scenario="fraud"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Investigate suspected fraud in a fictional property insurance claim, from first contact to legal review."><title>Claimshift | The £2,800 question</title><link rel="stylesheet" href="game.css?v=4"><script src="dossier.js?v=4" defer></script><script src="judgement.js?v=4" defer></script><script src="challenge.js?v=4" defer></script></head>
+<body class="fraud-case challenge">
+<a class="skip" href="#play">Skip to play</a>
+<div class="frame">
+<header class="mast"><a href="index.html" class="mark" aria-label="Claimshift home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 11h14M9 16h10M9 21h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Claimshift</a><nav class="case-switch" aria-label="Choose case"><a href="index.html">Motor claim</a><a href="fraud.html" aria-current="page">Fraud investigation</a></nav><span class="case-ref">CASE CS-027 · PROPERTY</span></header>
+<main id="play" tabindex="-1">
+<section id="intro" class="opening">
+<div class="introcopy"><p class="eyebrow">A FRAUD INVESTIGATION</p><h1>The £2,800<br>question.</h1><p class="lede">A burst pipe damages Leah’s kitchen. Two identical photos and one disputed cabinet raise questions. Investigate as the insurer, then decide what the evidence supports as its solicitor.</p>
+<div class="intro-actions"><button id="begin" class="solid" type="button" disabled>Start the investigation</button><button id="discard" type="button" hidden>Start over</button></div>
+<p id="scenario-error" class="decision-error" role="alert" hidden></p><p class="challenge-brief">You can only pursue some lines of enquiry. The file changes between playthroughs, and you won’t see the reasoning behind the decisions until the debrief.</p><p class="metadata">8 decisions · 3 possible case files · About 10 minutes · Fictional case in England</p></div>
+<aside class="case-cover"><p class="eyebrow">TRAINING FILE</p><h2>The kitchen claim</h2><div class="case-art" aria-hidden="true"><svg viewBox="0 0 360 165" role="presentation"><path d="M22 127H338M56 28h248v94H56zM56 60h248M128 60v62m59-62v62m59-62v62" fill="none" stroke="#526a79" stroke-width="2"/><path d="M90 62h32m16 84h62m15-11h65" fill="none" stroke="#8acce3" stroke-width="3" stroke-linecap="round"/><path d="M128 80c-9 13-12 18-12 23a12 12 0 1024 0c0-5-3-10-12-23" fill="#a7def2"/><path d="M225 39h49v70h-49z" fill="#f9c87c" transform="rotate(12 249 76)"/><path d="M235 56h30m-30 10h25m-25 10h17" fill="none" stroke="#442908" stroke-width="2" stroke-linecap="round" transform="rotate(12 249 76)"/></svg></div><dl><dt>Policyholder</dt><dd>Leah Morgan</dd><dt>Reported event</dt><dd>Escape of water</dd><dt>Disputed item</dt><dd>£2,800 cabinet replacement</dd></dl></aside>
+</section>
+<section id="workspace" hidden>
+<div class="race-head"><div><p class="eyebrow" id="role"></p><h1 id="step-title" tabindex="-1"></h1></div><p id="step-count" class="pill"></p></div>
+<ol id="route" class="route" aria-label="Claim journey"></ol>
+<div id="metrics" class="metrics" aria-label="Current simulation metrics"></div>
+<div class="workspace-grid">
+<div>
+<section id="scene" class="panel" aria-labelledby="scene-prompt">
+<p id="scene-text" class="scene-text"></p><p class="file-jump"><a href="#case-file">Review the case file</a></p><h2 id="scene-prompt"></h2><div id="choices" class="choices"></div><div id="recommend"></div><p id="decision-error" class="decision-error" role="status"></p><button class="solid" id="commit" type="button">Record decision</button>
+<div id="feedback" class="feedback" hidden><p class="eyebrow">DECISION LOGGED</p><h3 id="feedback-title" tabindex="-1"></h3><p id="feedback-text"></p><ul id="effects" class="effects"></ul><details id="alternatives"><summary>Compare the other decisions</summary><ul id="alternative-list"></ul></details><button id="next" class="solid" type="button">Continue</button></div>
+</section>
+<section id="handoff" class="panel transition" hidden aria-labelledby="handoff-heading">
+<p class="eyebrow">DESK CHANGE</p><h2 id="handoff-heading">What the law firm inherits</h2><p id="handoff-copy"></p><ul id="handoff-list"></ul><button id="take" class="solid" type="button">Take the solicitor’s seat</button>
+</section>
+<section id="outcome" class="panel ending" hidden aria-labelledby="ending-title">
+<p class="eyebrow">CASE DEBRIEF</p><h2 id="ending-title"></h2><p id="ending-copy"></p><dl id="ending-summary"></dl>
+<h3>What the evidence did and didn’t show</h3><ul id="lessons"></ul>
+<details id="replay-log"><summary>Review your eight decisions</summary><ol id="decision-log"></ol></details>
+<div class="end-actions"><button class="solid" type="button" id="replay-law">Replay as the law firm</button><button class="solid" type="button" id="replay-all">Try a different case file</button></div><p class="metadata">Law firm replay keeps your insurer file. A different case file can change the answer.</p>
+</section>
+</div>
+<aside id="case-file" class="panel files" tabindex="-1"><div class="files-head"><div><p class="eyebrow">YOUR EVIDENCE</p><h2>Case file</h2></div><span class="pill" id="file-count"></span></div><p class="metadata">Open the notes before making a decision. Some records are only available if you capture them in time.</p><div id="documents"></div><p class="file-jump"><a id="back-decision" href="#step-title">Back to the current decision</a></p></aside>
+</div>
+</section>
+</main>
+<footer><details><summary>About the simulation and sources</summary><p>All people, records, amounts, and time increments are fictional. This is training, not legal advice or a finding of criminal fraud. What an insurer can lawfully do depends on the evidence, policy terms, applicable law and its decision process.</p><ul><li><a href="https://handbook.fca.org.uk/handbook/icobs8/icobs8s1" target="_blank" rel="noopener noreferrer">FCA Handbook: prompt and fair claims handling</a></li><li><a href="https://www.legislation.gov.uk/ukpga/2015/4/section/12" target="_blank" rel="noopener noreferrer">Insurance Act 2015, section 12: remedies for fraudulent claims</a></li><li><a href="https://www.supremecourt.uk/cases/uksc-2014-0252" target="_blank" rel="noopener noreferrer">UK Supreme Court: dishonest exaggeration and collateral lies (Versloot Dredging)</a></li><li><a href="https://www.financial-ombudsman.org.uk/decision/DRN-5970340.pdf" target="_blank" rel="noopener noreferrer">Financial Ombudsman decision (PDF): opportunity to explain disputed evidence</a></li></ul><p>Progress is stored in this browser only. The game doesn’t take any personal data or send anything.</p></details><a class="classic-link" href="../index.html">Back to MC Showcase</a><span>MC SHOWCASE / FICTIONAL TRAINING DEMO</span></footer>
+</div></body></html>

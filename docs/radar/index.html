@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB" class="radar-page">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="description" content="A portfolio demo of marketing research across the London Market and UK insurance: sourced opportunities, peer coverage and campaign outcomes.">
+<title>MC | London Market Radar</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="radar.css?v=showcase-1">
+<script src="mc-radar-data.js?v=mc-1" defer></script><script src="radar.js?v=mc-1" defer></script>
+</head>
+<body><a class="skip-link" href="#workspace">Skip to content</a>
+<p class="demo-note" role="note">Showcase copy: use fictional campaign names and figures only. Saved changes stay in this browser.</p><main id="workspace" class="radar" tabindex="-1">
+<header class="mast"><p>MC MARKETING <span> / </span> UK INSURANCE</p><p class="private"><span></span> Portfolio demo</p></header>
+<section class="intro"><div><p class="eyebrow">INSURANCE INTELLIGENCE</p><h1>Opportunity radar</h1><p class="leadcopy">Find a story worth acting on. Read the original sources, see how peers covered the story, and plan activity you can measure.</p></div><aside><span class="eyebrow">RESEARCH CHECKED</span><strong id="checked">17 December 2026</strong><span>Public sources. Curated snapshot.</span></aside></section>
+<nav class="views" aria-label="Workspace views"><button type="button" data-view="radar" aria-pressed="true">Opportunity radar</button><button type="button" data-view="peers" aria-pressed="false">Peer coverage</button><button type="button" data-view="marketing" aria-pressed="false">Marketing activity</button><button type="button" data-view="results" aria-pressed="false">Enquiry tracker</button></nav>
+<section id="radar-view" aria-labelledby="story-heading">
+<div class="sectionhead"><div><h2 id="story-heading">What’s worth MC’s time?</h2><p>Original material on every story, with related coverage shown separately.</p></div></div>
+<div class="filters"><label for="filter">Priority <select id="filter"><option value="all">All priorities</option><option value="act">Act now</option><option value="watch">Watch</option><option value="internal">Internal only</option><option value="saved">In my queue</option></select></label>
+<label for="topic">Practice area <select id="topic"><option value="all">All practice areas</option></select></label>
+<label for="query">Search the radar <input type="search" id="query" placeholder="e.g. claims, cyber, NHS"></label></div>
+<p id="signal-count" class="signal-count" aria-live="polite"></p>
+<div class="signals" id="signals"></div>
+</section>
+<section id="peers-view" hidden aria-labelledby="peers-heading">
+<div class="sectionhead"><div><h2 id="peers-heading">Where MC can say something different</h2><p>Confirmed public coverage, not an exhaustive audit. A gap below is an editorial judgment, not a claim nobody else has written about it.</p></div></div>
+<div id="peer-cards" class="peers"></div>
+</section>
+<section id="marketing-view" hidden aria-labelledby="marketing-heading">
+<div class="sectionhead"><div><h2 id="marketing-heading" tabindex="-1">Suggested marketing activity</h2><p>What to make, who it’s for, where to put it and how to judge whether it worked. Dates and channels are proposals, not bookings or commitments.</p></div></div>
+<aside class="box activity-pick">
+<p class="eyebrow">WHERE I’D START</p>
+<h3>Run one small property-claims pilot before committing to more content.</h3>
+<p>Lead with the delegated claims checklist for a small opt-in pilot. Develop the broker PI examples and the cyber handoff map in parallel only if their practice teams buy in. Keep the casualty competitor response internal.</p>
+</aside>
+<div id="marketing-cards" class="marketing-cards"></div>
+</section>
+<section id="results-view" hidden aria-labelledby="results-heading">
+<div class="sectionhead"><div><h2 id="results-heading">Which work leads to enquiries?</h2><p>Add a separate record for each campaign and channel. Use aggregate counts only, with no client or matter details.</p></div><button type="button" id="new" class="primary">New campaign record</button></div>
+<div id="stats" class="stats"></div>
+<div id="campaigns" class="campaigns"></div>
+<form id="campaign-form" class="box editor" hidden>
+<div class="sectionhead"><div><h3 id="form-title">New campaign record</h3><p>Enter confirmed counts only. Blank means not measured; zero means checked and none.</p></div></div>
+<div class="fields">
+<label for="campaign">Public campaign title<input id="campaign" required maxlength="120" autocomplete="off"></label>
+<label for="signal">Radar story<select id="signal"><option value="">Other campaign</option></select></label>
+<label for="channel">Channel<select id="channel"><option>LinkedIn</option><option>Client email</option><option>Webinar</option><option>Partner outreach</option><option>Other</option></select></label>
+<label for="launch">Launch date<input id="launch" type="date"></label>
+<label for="stage">Status<select id="stage"><option>Planned</option><option>Live</option><option>Reviewed</option></select></label>
+<label for="destination">Public HTTPS destination (optional)<input type="url" id="destination" maxlength="650" placeholder="https://example.org/campaign"></label>
+<label for="visits">Tagged link clicks<input type="number" id="visits" min="0" max="100000000" step="1"></label>
+<label for="enquiries">Qualified enquiries directly attributed<input type="number" id="enquiries" min="0" max="100000000" step="1"></label>
+<label for="meetings">Meetings from those enquiries<input type="number" id="meetings" min="0" max="100000000" step="1"></label>
+<label for="assists">Assisted enquiries (reported separately)<input type="number" id="assists" min="0" max="100000000" step="1"></label>
+</div>
+<p class="guidance"><strong>Count once:</strong> Attribute each qualified enquiry to one primary campaign and channel only, using a tagged form, direct reply, or explicit source noted in your approved system. Log a touch without clear primary credit as assisted only; assisted counts can overlap and are never added to direct totals.</p>
+<div class="tagoutput" id="tagoutput" hidden><label for="tagged">Tagged link</label><input id="tagged" readonly><button type="button" id="tag-copy">Copy link</button><p>Tags identify the source if the destination’s analytics captures them. They do not measure enquiries on their own.</p></div>
+<div class="rowactions"><button type="submit" class="primary">Save record</button><button type="button" id="cancel">Cancel</button></div>
+</form>
+<div class="data-controls"><p>Stored in this browser only. Export a backup before switching devices or clearing browser data. No CRM or analytics connection.</p><div class="rowactions"><button type="button" id="export">Export backup</button><button type="button" id="import">Import backup</button><input type="file" id="backup" accept=".json,application/json" hidden></div></div>
+</section>
+<p id="status" role="status" class="status"></p>
+<footer><span>Portfolio demo. No posting or outreach. Validate angles with the practice team.</span><a href="../index.html">Back to MC Showcase</a></footer>
+</main></body></html>
